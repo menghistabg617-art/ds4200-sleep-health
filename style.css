@@ -1,12 +1,24 @@
-/* Colors match python/theme.py and d3/theme.js */
+/* ===== Dark theme =====
+   Page is dark; every chart sits on a light "card" so Altair, D3,
+   and Tableau charts all look consistent without re-rendering them.
+   Chart colors still match python/theme.py and d3/theme.js. */
 :root {
+  /* project palette */
   --night: #2B3A67;
   --dusk: #7A86B6;
   --amber: #E3A33B;
   --slate: #5C6370;
   --mist: #E6E8EF;
   --ink: #1E2333;
-  --paper: #FFFFFF;
+  --paper: #FFFFFF;      /* chart cards */
+
+  /* dark page */
+  --bg: #11162A;
+  --surface: #1A2140;
+  --border: #2C3558;
+  --text: #DCE0EC;
+  --text-muted: #9AA3BF;
+  --heading: #FFFFFF;
 }
 
 * { box-sizing: border-box; }
@@ -14,57 +26,76 @@
 body {
   margin: 0;
   font-family: "Source Sans 3", Helvetica, Arial, sans-serif;
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--text);
+  background: var(--bg);
   line-height: 1.6;
 }
 
 header {
-  background: var(--night);
-  color: #fff;
+  background: linear-gradient(180deg, #0B0F1F 0%, var(--night) 100%);
+  color: var(--heading);
   padding: 4rem 1.5rem 3rem;
+  border-bottom: 3px solid var(--amber);
 }
-
-header h1 { margin: 0 auto; max-width: 760px; font-size: 2.4rem; line-height: 1.15; }
-header p { margin: 0.75rem auto 0; max-width: 760px; color: var(--mist); }
+header h1 { margin: 0 auto; max-width: 860px; font-size: 2.4rem; line-height: 1.15; }
+header p { margin: 0.75rem auto 0; max-width: 860px; color: var(--text-muted); }
 
 nav {
   position: sticky;
   top: 0;
-  background: var(--paper);
-  border-bottom: 1px solid var(--mist);
+  background: rgba(17, 22, 42, 0.95);
+  border-bottom: 1px solid var(--border);
   padding: 0.6rem 1.5rem;
   z-index: 10;
 }
-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0 auto; padding: 0; max-width: 760px; }
-nav a { color: var(--night); text-decoration: none; font-weight: 600; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0 auto; padding: 0; max-width: 860px; }
+nav a { color: var(--text); text-decoration: none; font-weight: 600; }
 nav a:hover, nav a:focus-visible { color: var(--amber); }
 
-main { max-width: 760px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
 
 section { margin-bottom: 3.5rem; }
-h2 { color: var(--night); font-size: 1.6rem; margin-bottom: 0.5rem; }
-h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+h2 { color: var(--heading); font-size: 1.6rem; margin-bottom: 0.5rem; }
+h3 { color: var(--heading); font-size: 1.2rem; margin-bottom: 0.6rem; }
+a { color: var(--amber); }
 
 .viz { margin: 1.5rem 0 3rem; }
-.chart-frame { width: 100%; border: 0; min-height: 440px; }
+
+/* Light cards that hold each chart */
+.chart-frame,
+#d3-chart,
+tableau-viz,
 .chart-slot {
-  border: 2px dashed var(--mist);
+  display: block;
+  width: 100%;
+  background: var(--paper);
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+.chart-frame { border: 0; min-height: 440px; padding: 0.75rem; }
+#d3-chart { position: relative; padding: 1rem; color: var(--ink); }
+.chart-slot {
+  border: 2px dashed var(--dusk);
   padding: 3rem 1rem;
   text-align: center;
   color: var(--slate);
 }
-.takeaway { border-left: 4px solid var(--amber); padding-left: 1rem; margin-top: 1rem; }
 
-footer { text-align: center; color: var(--slate); padding: 2rem 1rem; font-size: 0.9rem; }
+.takeaway {
+  border-left: 4px solid var(--amber);
+  background: var(--surface);
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+  border-radius: 0 6px 6px 0;
+}
+
+footer { text-align: center; color: var(--text-muted); padding: 2rem 1rem; font-size: 0.9rem; border-top: 1px solid var(--border); }
 
 @media (max-width: 600px) {
   header h1 { font-size: 1.8rem; }
 }
 
 /* ---- D3 bar chart controls + tooltip ---- */
-#d3-chart { position: relative; }
-
 .d3-controls { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
 .d3-controls button {
   font: inherit;
@@ -95,7 +126,4 @@ footer { text-align: center; color: var(--slate); padding: 2rem 1rem; font-size:
   transition: opacity 0.15s;
   z-index: 20;
 }
-.d3-tooltip strong {
-  color: #E3A33B;
-  font-size: 1rem;
-}
+.d3-tooltip strong { color: #E3A33B; font-size: 1rem; }
