@@ -11,7 +11,7 @@
 <body>
   <header>
     <h1>Short Sleep and Chronic Disease in Massachusetts</h1>
-    <p>DS4200 Final Project &middot; Group members here</p>
+    <p>DS4200 Final Project &middot; Kayla Tabalon, Koby Onugu, Menghistab Gebreysus </p>
   </header>
 
   <nav>
@@ -27,13 +27,54 @@
   <main>
     <section id="intro">
       <h2>Introduction</h2>
-      <p>TODO: topic, why it matters, and our tasks/questions.</p>
-    </section>
+      <p>It's widely known that at least 7 hours of sleep is the baseline for good health, however roughly one in
+        three Massachusetts adults fell short of that mark in 2022.
+        Short sleep has been linked to obesity, diabetes, heart disease, and stroke in large national surveys. Our
+        project explores whether these patterns are present in Massachusetts, and which specific areas and communities
+        are impacted most severely. </p>
+      <p> We focus on three questions</p>
+      <ul>
+        <li><strong>Which chronic conditions rise and fall with short sleep</strong> across Massachusetts census tracts?
+        </li>
+        <li><strong>How did short sleep and chronic disease change between 2018 and 2022</strong>, and did that change
+          look the same in every county?
+        </li>
+        <li><strong>Which Boston neighborhoods carry the highest short-sleep burden</strong>, and do they also carry
+          more chronic disease?
+        </li>
+      </ul>
+      <p>The charts move from a statewide overview to a close-up of Boston, so each one builds on the last.</p>
 
-    <section id="data">
-      <h2>The data</h2>
-      <p>TODO: CDC PLACES census-tract estimates for Massachusetts. Number of rows and attributes, what the attributes are, and any cleaning we did.</p>
-    </section>
+
+      <section id="data">
+        <h2>The data</h2>
+        <p> Our data comes from <a href="https://www.cdc.gov/places/">CDC PLACES</a>, which
+          publishes model-based estimates of health measure for every U.S. census tract built from the
+          Behavioral Rish Factor Surveillance System survey and Census population data. Each value is the estimated
+          percentage of adults in a tract with that condition or behavior.</p>
+        <p> We used three cleaned files:</p>
+        <ul>
+          <li><strong>2022 tract data:</strong> 1,597 Massachusetts census tracts and 19 attributes: a tract ID, county
+            (categorical), total and adult population, latitude and longitude, short sleep (&lt; 7 hours), and 12 health
+            measures: arthritis, asthma, cancer, COPD, coronary heart disease, depression, diabetes, high blood
+            pressure, high cholesterol, obesity, stroke, and loneliness.
+          </li>
+          <li><strong>2018 vs. 2022 data:</strong> 3,060 rows (1,463 tracts in 2018 and 1,597 in 2022) with 15
+            attributes, including a Year column. Census tract boundaries were redrawn in 2020, so tracts don&rsquo;t
+            line up exactly across years; we compare the two years at the county and statewide level instead.
+          </li>
+          <li><strong>Boston subset:</strong> 195 Boston tracts matched to 23 neighborhoods using the City of Boston&rsquo;s
+            census tract and neighborhood boundary files.
+          </li>
+        </ul>
+        <p>[CHECK: one or two sentences on cleaning steps, e.g. filtering the national file to Massachusetts, selecting
+          measures, reshaping from long to wide, dropping missing values.]</p>
+        <p><strong>Limitations:</strong> PLACES values are modeled estimates, not direct counts. They describe places,
+          not individual people, so a link between short sleep and a disease across tracts does not prove that short
+          sleep causes that disease in any one person.</p>
+
+
+      </section>
 
     <section id="visualizations">
       <h2>Visualizations</h2>
