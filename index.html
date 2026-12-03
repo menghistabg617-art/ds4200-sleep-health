@@ -81,51 +81,74 @@
 
       <!-- Viz 1: Altair (example). Swap src for your chart file in charts/ -->
       <div class="viz" id="viz1">
-        <h3>1. Short sleep vs. depression</h3>
+        <h3>1. Short Sleep vs. Chronic Disease in Massachusetts</h3>
         <iframe class="chart-frame" src="charts/scatterplot_dropdown.html" title="1. Short sleep vs. chronic disease by census tract." style="min-height:600px"></iframe>
-        <p class="takeaway">TODO: takeaway. How to use the interaction: drag to select tracts.</p>
+        <p class="takeaway">This scatterplot shows the relationship between short sleep and various chronic diseases across census tracts in Massachusetts. 
+          Each dot is a Massachusetts census tract, plotted by the percentage of adults sleeping less than seven hours against the rate of a chronic condition selected from the dropdown. 
+        A red regression line summarizes the trend, hovering over each point shows a tract's county and exact values, and clicking a county highlights its tracts. Diabetes, obesity, asthma, COPD, and stroke all show similar positive patterns with more short sleep, which suggests that short sleep and chronic illness often overlap in the same communities. 
+        However, arthritis and high cholesterol show no clear relationship with short sleep, which demonstrates that not all chronic conditions are linked to sleep. Cancer is negatively correlated with short sleep, which may reflect differences in age or other tract characteristics.</p>
       </div>
 
       <!-- Viz 2: D3 -->
       <div class="viz" id="viz2">
-        <h3>2. How health measures changed in Massachusetts, 2018–2022</h3>
+        <h3>2. How Health Measures Changed in Massachusetts, 2018–2022</h3>
         <div id="d3-chart"></div>
-        <p class="takeaway">Between 2018 and 2022, the share of Massachusetts adults reporting short sleep fell by about
+        <p class="takeaway"> This horizontal bar chart shows how short sleep and each chronic condition changed across Massachusetts over time. Between 2018 and 2022, the share of Massachusetts adults reporting short sleep fell by about
           1.3 percentage points, while nearly every chronic condition rose. High cholesterol and high blood pressure
           increased the most. Use the buttons to switch between the change and the two years side by side, and hover
           over any bar to see exact values.</p>
       </div>
       <!-- Viz 3: Box plot -->
       <div class="viz" id="viz3">
-        <h3>3. Box plot title</h3>
+        <h3>3. Short Sleep Across Massachusetts Counties, 2018 vs. 2022</h3>
         <iframe class="chart-frame" src="charts/boxplot_county_2018_2022.html" title="Box plot of short sleep by county" style="min-height:640px"></iframe>
-        <p class="takeaway">TODO: takeaway</p>
+        <p class="takeaway">This box plot shows how the share of adults sleeping less than seven hours varies across census tracts within each Massachusetts county, for 2018 and 2022. 
+          Each box spans the middle half of a county's tracts, the white line marks the median, and whiskers and dots show the range and outlying tracts. Counties are sorted by 2022 median. 
+          Short sleep differs both between and within certain counties. In 2022, county medians range from about 30% in Barnstable to 37% in Hampden, and tracts within a single county, such as Suffolk, span more than 20 points. 
+          This suggests that county averages can hide sharp differences between neighboring communities. The distributions for the two years overlap substantially, but the shifts are not uniform across counties, as some counties' boxes sit higher in 2022 and others lower. 
+          This may reflect real changes in sleep habits, but it may also reflect differences in how the estimates were produced or in the populations of each county's tracts. Counties with very few tracts, such as Dukes, Nantucket, and Franklin, are especially sensitive to small changes.
+        </p>
       </div>
 
 
       <!-- Viz 4 -->
       <div class="viz" id="viz4">
-        <h3>4. Chart title</h3>
+        <h3>4. Correlation Between Chronic Diseases Across Massachusetts Census Tracts</h3>
         <iframe class="chart-frame" src="correlationheatmap/disease_correlation_heatmap.html" title="Correlation heatmap of health measures"></iframe>
-        <p class="takeaway">TODO: takeaway</p>
+        <p class="takeaway">This correlation heatmap explores how chronic conditions relate to one another across Massachusetts census tracts. 
+          Each cell gives the correlation (r) between tract-level rates of two conditions, from -1 (blue) to 1 (red), and hovering reveals the pair and its exact value. 
+          Cardiovascular and metabolic conditions form the strongest cluster: stroke, coronary heart disease, diabetes, COPD, and high blood pressure are highly correlated, 
+          which suggests these conditions tend to be elevated in the same tracts. Depression is largely uncorrelated with the cardiovascular conditions but moves with asthma. 
+          The map suggests that chronic disease burdens clusters geographically, so short sleep can be compared against several conditions rather than a single one.
+        </p>
       </div>
 
       <!-- Viz 5 -->
       <div class="viz" id="viz5">
-        <h3>5. Short sleep across Boston neighborhoods.</h3>
+        <h3>5. Short Sleep and Chronic Disease Across Boston neighborhoods.</h3>
         <script type="module"
                 src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
         <tableau-viz
                 src="https://public.tableau.com/views/ShortSleepVisuialization/ShortSleepandChronicDiseaseinBoston_"
                 width="100%" height="650" toolbar="bottom" hide-tabs>
         </tableau-viz>
-        <p class="takeaway">TODO: takeaway</p>
+        <p class="takeaway"> This interactive map shows the share of adults with a selected condition in each Boston-area census tract, with a darker red shade indicating a higher rate. 
+          The legend gives the range for the selected view, and the dropdown list on the right lets viewers switch between short sleep and eleven chronic conditions. Rates are not spread evenly across the city. 
+          The darkest tracts cluster in south-central Boston, roughly Roxbury, Dorchester, and Mattapan, while tracts around downtown, like Back Bay, and the northern waterfront are lighter. 
+          Across Suffolk County tracts, short sleep is strongly correlated with obesity, asthma, and diabetes, so the same tracts tend to appear dark across these views. This suggests that short sleep and chronic illness overlap in particular neighborhoods, which could help point public health efforts to specific areas of the city.
+        </p>
       </div>
     </section>
 
     <section id="findings">
       <h2>Findings and future work</h2>
-      <p>TODO: 2–3 conclusions tied to the title, plus what could be done next.</p>
+      <p>Our results suggest that short sleep and chronic disease tend to show up in the same communities. Census tracts with more short sleep generally have higher rates of obesity, asthma, diabetes, COPD, and stroke, though not arthritis, high cholesterol, or cancer. These patterns, however, are uneven across the state. 
+        Short sleep varies between counties and even more within them. In Boston, the highest rates of short sleep and chronic disease are concentrated in south-central neighborhoods. This means health efforts may work best when they target specific tracts instead of whole counties.
+
+        These results show where short sleep and chronic disease overlap, not that one causes the other. 
+        Between 2018 and 2022, short sleep fell slightly statewide while most chronic conditions rose, which suggests that other factors, such as age, income, and access to care, play a role. 
+        Next, we could add census data on those factors to see whether the link between short sleep and disease still holds, look at more years of data, and identify the tracts with the highest rates of both. Those tracts could then be shared with local health groups as places to focus sleep and chronic disease programs.
+      </p>
     </section>
 
     <section id="references">
