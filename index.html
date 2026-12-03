@@ -41,7 +41,7 @@
       <!-- Viz 1: Altair (example). Swap src for your chart file in charts/ -->
       <div class="viz" id="viz1">
         <h3>1. Short sleep vs. depression</h3>
-        <iframe class="chart-frame" src="charts/example_scatter.html" title="Short sleep vs. depression scatter plot"></iframe>
+        <iframe class="chart-frame" src="charts/scatterplot_dropdown.html" title="1. Short sleep vs. chronic disease by census tract." style="min-height:600px"></iframe>
         <p class="takeaway">TODO: takeaway. How to use the interaction: drag to select tracts.</p>
       </div>
 
@@ -57,7 +57,7 @@
       <!-- Viz 3: Box plot -->
       <div class="viz" id="viz3">
         <h3>3. Box plot title</h3>
-        <div class="chart-slot">Box plot goes here</div>
+        <iframe class="chart-frame" src="charts/boxplot_county_2018_2022.html" title="Box plot of short sleep by county" style="min-height:640px"></iframe>
         <p class="takeaway">TODO: takeaway</p>
       </div>
 
@@ -65,14 +65,19 @@
       <!-- Viz 4 -->
       <div class="viz" id="viz4">
         <h3>4. Chart title</h3>
-        <div class="chart-slot">Chart goes here</div>
+        <iframe class="chart-frame" src="correlationheatmap/disease_correlation_heatmap.html" title="Correlation heatmap of health measures"></iframe>
         <p class="takeaway">TODO: takeaway</p>
       </div>
 
       <!-- Viz 5 -->
       <div class="viz" id="viz5">
-        <h3>5. Chart title</h3>
-        <div class="chart-slot">Chart goes here</div>
+        <h3>5. Short sleep across Boston neighborhoods.</h3>
+        <script type="module"
+                src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+        <tableau-viz
+                src="https://public.tableau.com/views/ShortSleepVisuialization/ShortSleepandChronicDiseaseinBoston_"
+                width="100%" height="650" toolbar="bottom" hide-tabs>
+        </tableau-viz>
         <p class="takeaway">TODO: takeaway</p>
       </div>
     </section>
