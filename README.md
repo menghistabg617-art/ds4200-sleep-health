@@ -4,7 +4,7 @@ DS4200 final project by Kayla Tabalon, Koby Onugu, and Menghistab Gebreysus.
 
 Roughly one in three Massachusetts adults sleeps less than 7 hours a night. This project uses CDC PLACES census-tract estimates to explore whether short sleep and chronic disease show up in the same Massachusetts communities, how both changed between 2018 and 2022, and which Boston neighborhoods carry the heaviest burden.
 
-**Live site:** [ADD GITHUB PAGES LINK]
+**Live site:**  https://pages.github.khoury.northeastern.edu/gebreysusm/ds4200-sleep-health/
 
 ## Research questions
 
