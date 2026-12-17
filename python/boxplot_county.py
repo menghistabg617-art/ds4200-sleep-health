@@ -54,7 +54,7 @@ base = alt.Chart(stats).encode(y=y, yOffset=y_offset, color=color)
 whiskers = base.mark_rule(strokeWidth=1.2).encode(
     x=alt.X("low:Q", title=x_title, scale=alt.Scale(zero=False)), x2="high:Q")
 boxes = base.mark_bar(opacity=0.9).encode(x="q1:Q", x2="q3:Q")
-medians = base.mark_tick(color="white", thickness=2, size=9).encode(x="median:Q")
+medians = base.mark_tick(thickness=2, size=9).encode(x="median:Q", color=alt.value("white"))
 points = (alt.Chart(outliers).mark_circle(size=14, opacity=0.6)
           .encode(x="ShortSleep:Q", y=y, yOffset=y_offset, color=color))
 

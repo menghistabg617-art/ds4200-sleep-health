@@ -16,7 +16,7 @@ MIST = "#E6E8EF"      # gridlines, light fills
 SEQUENTIAL = "purpleblue"   # use for maps / continuous color
 CATEGORY = [NIGHT, AMBER, DUSK, "#B5525C", "#4F8A7B", SLATE]
 
-FONT = "Source Sans 3, Helvetica, Arial, sans-serif"
+FONT = "'Source Sans 3', Helvetica, Arial, sans-serif"
 
 
 def _theme():
