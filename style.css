@@ -127,3 +127,13 @@ footer { text-align: center; color: var(--text-muted); padding: 2rem 1rem; font-
   z-index: 20;
 }
 .d3-tooltip strong { color: #E3A33B; font-size: 1rem; }
+/* ---- Linked two-panel D3 chart ---- */
+.d3-panels { display: flex; flex-wrap: wrap; gap: 1rem; }
+.d3-panel-left { flex: 1 1 260px; }
+.d3-panel-right { flex: 2 1 380px; }
+.d3-panel svg { width: 100%; height: auto; display: block; }
+.d3-panel-title { margin: 0; font-weight: 700; color: var(--ink); }
+.d3-panel-hint { margin: 0 0 0.25rem; font-size: 0.85rem; color: var(--slate); }
+.d3-panel rect.county:focus-visible { outline: none; stroke: var(--amber); stroke-width: 2; }
+.d3-controls button.reset { margin-left: auto; }
+.d3-controls button:disabled { opacity: 0.45; cursor: default; }
