@@ -137,3 +137,17 @@ footer { text-align: center; color: var(--text-muted); padding: 2rem 1rem; font-
 .d3-panel rect.county:focus-visible { outline: none; stroke: var(--amber); stroke-width: 2; }
 .d3-controls button.reset { margin-left: auto; }
 .d3-controls button:disabled { opacity: 0.45; cursor: default; }
+
+/* ---- Side-by-side row for charts 1 and 2 ---- */
+.viz-pair {
+  width: min(1320px, 96vw);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+.viz-pair > .viz { flex: 1 1 560px; margin: 1rem 0; }
+.viz-pair-intro { margin-bottom: 0; }

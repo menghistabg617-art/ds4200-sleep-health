@@ -71,36 +71,26 @@
     <section id="visualizations">
       <h2>Visualizations</h2>
 
-      <!-- Viz 1: Scatterplot (Altair) -->
+          <div class="viz-pair">
+      <!-- Viz 1 + 2: Linked scatterplot and correlation heatmap (Altair) -->
       <div class="viz" id="viz1">
-        <h3>1. Short Sleep vs. Chronic Disease in Massachusetts</h3>
-        <iframe class="chart-frame" src="charts/scatterplot_dropdown.html" title="Short sleep vs. chronic disease by census tract" style="min-height:600px"></iframe>
-        <p class="takeaway">This scatterplot shows the relationship between short sleep and various chronic diseases
-          across census tracts in Massachusetts. Each dot is a Massachusetts census tract, plotted by the percentage of
-          adults sleeping less than seven hours against the rate of a chronic condition selected from the dropdown. A
-          red regression line summarizes the trend, hovering over each point shows a tract&rsquo;s county and exact
-          values, and clicking a county highlights its tracts. Diabetes, obesity, asthma, COPD, and stroke all show
-          similar positive patterns with more short sleep, which suggests that short sleep and chronic illness often
-          overlap in the same communities. However, arthritis and high cholesterol show no clear relationship with
-          short sleep, which demonstrates that not all chronic conditions are linked to sleep. Cancer is negatively
-          correlated with short sleep, which may reflect differences in age or other tract characteristics. The next
-          chart looks at all of these relationships at once.</p>
+        <h3>1&ndash;2. Short Sleep vs. Chronic Disease, Linked to Their Correlations</h3>
+        <iframe class="chart-frame" src="charts/scatter_heatmap_linked.html" title="Linked scatterplot and correlation heatmap" style="min-height:720px"></iframe>
+        <p class="takeaway"><em>How to use it:</em> click any column in the heatmap (right), or use the dropdown, to
+          show that condition in the scatterplot (left). Hover over a heatmap cell to see its exact correlation, and
+          click a dot to highlight every tract in that county.</p>
+        <p class="takeaway">Each dot in the scatterplot is a Massachusetts census tract, plotted by the share of adults
+          sleeping less than seven hours against the rate of the selected condition, with a red regression line showing
+          the trend. Short sleep is most strongly correlated with obesity (r = 0.82), asthma (0.73), and diabetes (0.72),
+          and clicking those columns shows tight upward patterns. Arthritis and high cholesterol show almost no
+          relationship with short sleep. Cancer goes the other way (&minus;0.47): clicking its column shows a downward
+          trend, and the heatmap shows that cancer moves instead with arthritis (0.81) and high cholesterol (0.81),
+          conditions that become more common with age. That suggests cancer&rsquo;s negative link with short sleep
+          reflects older communities rather than better sleep. Cardiovascular and metabolic conditions (stroke, coronary
+          heart disease, diabetes, COPD, and high blood pressure) form the strongest cluster, so short sleep is best
+          compared against several conditions at once rather than a single one.</p>
       </div>
-
-      <!-- Viz 2: Correlation heatmap (Altair), moved next to the scatterplot per feedback -->
-      <div class="viz" id="viz2">
-        <h3>2. Correlation Between Short Sleep and Chronic Diseases Across Massachusetts Census Tracts</h3>
-        <iframe class="chart-frame" src="correlationheatmap/disease_correlation_heatmap.html" title="Correlation heatmap of short sleep and health measures"></iframe>
-        <p class="takeaway">This correlation heatmap shows how short sleep and chronic conditions relate to one another
-          across Massachusetts census tracts. Each cell gives the correlation (r) between tract-level rates of two
-          measures, from &minus;1 (blue) to 1 (red), and hovering reveals the pair and its exact value. Short sleep is
-          most strongly correlated with obesity (r = 0.82), asthma (0.73), and diabetes (0.72), confirming the patterns
-          in the scatterplot. Cardiovascular and metabolic conditions form the strongest cluster: stroke, coronary heart
-          disease, diabetes, COPD, and high blood pressure are highly correlated, which suggests these conditions tend
-          to be elevated in the same tracts. Depression is largely uncorrelated with the cardiovascular conditions but
-          moves with asthma. Because these diseases cluster together, short sleep is best compared against several
-          conditions at once rather than a single one.</p>
-      </div>
+      </div><!-- end viz-pair -->
 
       <!-- Viz 3: Linked county + health measure chart (D3) -->
       <div class="viz" id="viz3">
@@ -118,7 +108,7 @@
       <!-- Viz 4: Box plot (Altair) -->
       <div class="viz" id="viz4">
         <h3>4. Short Sleep Across Massachusetts Counties, 2018 vs. 2022</h3>
-        <iframe class="chart-frame" src="charts/boxplot_county_2018_2022.html" title="Box plot of short sleep by county" style="min-height:640px"></iframe>
+        <iframe class="chart-frame" src="charts/boxplot_county_2018_2022.html" title="Box plot of short sleep by county" style="min-height:780px"></iframe>
         <p class="takeaway">This box plot shows how the share of adults sleeping less than seven hours varies across
           census tracts within each Massachusetts county, for 2018 and 2022. Each box spans the middle half of a
           county&rsquo;s tracts, the white line marks the median, and whiskers and dots show the range and outlying
